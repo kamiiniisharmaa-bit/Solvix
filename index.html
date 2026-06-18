@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solvix · ecom</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #f8fafc;
+      color: #0b1a2f;
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header / navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid #e9edf2;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      background: #1e3a6f;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 600;
+      box-shadow: 0 4px 8px rgba(30, 58, 111, 0.2);
+    }
+
+    .brand-name {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #0b1a2f;
+    }
+    .brand-name span {
+      color: #1e3a6f;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-weight: 500;
+      color: #1e2c3f;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #1e3a6f;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-actions i {
+      font-size: 1.3rem;
+      color: #1e2c3f;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-actions i:hover {
+      color: #1e3a6f;
+    }
+    .cart-badge {
+      position: relative;
+    }
+    .cart-badge::after {
+      content: "3";
+      position: absolute;
+      top: -10px;
+      right: -12px;
+      background: #c73b3b;
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 30px;
+    }
+
+    /* HERO section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin: 40px 0 56px 0;
+      background: linear-gradient(145deg, #ffffff 0%, #f2f6fe 100%);
+      border-radius: 40px;
+      padding: 32px 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    }
+
+    .hero-content {
+      flex: 1 1 300px;
+    }
+    .hero-content h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #0b1a2f;
+    }
+    .hero-content h1 i {
+      color: #1e3a6f;
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #33475b;
+      margin: 20px 0 28px 0;
+      max-width: 420px;
+    }
+    .hero-btn {
+      background: #1e3a6f;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 14px 34px;
+      border-radius: 60px;
+      font-size: 1rem;
+      box-shadow: 0 8px 16px rgba(30, 58, 111, 0.25);
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-btn i {
+      font-size: 0.9rem;
+    }
+    .hero-btn:hover {
+      background: #14305a;
+      transform: scale(1.02);
+      box-shadow: 0 12px 24px rgba(30, 58, 111, 0.3);
+    }
+
+    .hero-image {
+      flex: 1 1 280px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .hero-image img {
+      max-width: 100%;
+      width: 320px;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+      transition: 0.3s;
+      background: #d9e2ef;
+      object-fit: cover;
+    }
+    .hero-image img:hover {
+      transform: scale(1.01);
+    }
+
+    /* features / category strip */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 32px 0 48px 0;
+      background: white;
+      padding: 20px 28px;
+      border-radius: 60px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      color: #1e2c3f;
+    }
+    .feature-item i {
+      font-size: 1.4rem;
+      color: #1e3a6f;
+      width: 32px;
+    }
+
+    /* product grid */
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 48px 0 24px 0;
+    }
+    .section-title h2 {
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: -0.3px;
+    }
+    .section-title a {
+      color: #1e3a6f;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+    .section-title a:hover {
+      border-bottom-color: #1e3a6f;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 28px;
+      padding: 20px 18px 22px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.02);
+      transition: 0.25s ease;
+      border: 1px solid #f0f3f8;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(30, 58, 111, 0.06);
+      border-color: #dce3ef;
+    }
+
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      background: #edf2f9;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: 0.2s;
+      background: #d9e2ef;
+    }
+    .product-img img:hover {
+      transform: scale(1.02);
+    }
+
+    .product-info {
+      flex: 1;
+    }
+    .product-info .product-name {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .product-info .product-category {
+      font-size: 0.8rem;
+      color: #6b7c93;
+      letter-spacing: 0.3px;
+    }
+    .product-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .product-price {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #0b1a2f;
+    }
+    .product-price small {
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: #6b7c93;
+      margin-left: 4px;
+      text-decoration: line-through;
+    }
+    .add-to-cart {
+      background: #f0f4fe;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 40px;
+      font-size: 1.2rem;
+      color: #1e3a6f;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .add-to-cart:hover {
+      background: #1e3a6f;
+      color: white;
+    }
+
+    /* banner / promo */
+    .promo-banner {
+      background: #0b1a2f;
+      border-radius: 40px;
+      padding: 40px 48px;
+      margin: 48px 0 40px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+    }
+    .promo-banner h3 {
+      font-size: 1.9rem;
+      font-weight: 600;
+    }
+    .promo-banner p {
+      opacity: 0.8;
+      margin-top: 6px;
+      font-size: 1rem;
+    }
+    .promo-banner .promo-btn {
+      background: white;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-weight: 600;
+      color: #0b1a2f;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+    .promo-banner .promo-btn:hover {
+      background: #f0f4fe;
+      transform: scale(1.02);
+    }
+
+    /* footer */
+    .footer {
+      margin: 60px 0 30px 0;
+      padding-top: 30px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      color: #1e2c3f;
+    }
+    .footer-col h4 {
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .footer-col p, .footer-col a {
+      color: #44576b;
+      text-decoration: none;
+      display: block;
+      margin: 6px 0;
+      font-size: 0.95rem;
+    }
+    .footer-col a:hover {
+      color: #1e3a6f;
+    }
+    .footer-social i {
+      font-size: 1.4rem;
+      margin-right: 12px;
+      color: #1e2c3f;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .footer-social i:hover {
+      color: #1e3a6f;
+    }
+    .copyright {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #6f7f93;
+      padding: 20px 0 10px;
+      border-top: 1px solid #e9edf2;
+      margin-top: 20px;
+    }
+
+    /* responsive touches */
+    @media (max-width: 700px) {
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 28px 20px;
+      }
+      .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .features {
+        border-radius: 32px;
+        justify-content: center;
+      }
+      .promo-banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .nav-actions {
+        justify-content: center;
+      }
+    }
+  </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NTV0NLN2X5"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'G-NTV0NLN2X5');
+</script>
+
+
+</head>
+<body>
+<div class="container">
+  <!-- header -->
+  <header class="navbar">
+    <div class="logo-area">
+      <div class="logo-icon">S</div>
+      <div class="brand-name"><span>Solv</span>ix</div>
+    </div>
+    <div class="nav-links">
+    <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="about.html">About Us</a>
+    </div>
+    <div class="nav-actions">
+      <i class="fas fa-search"></i>
+      <i class="far fa-heart"></i>
+      <span class="cart-badge"><i class="fas fa-shopping-bag"></i></span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Think <i>smart</i>, <br>live <span style="color:#1e3a6f;">Solvix</span>.</h1>
+      <p>Premium essentials, curated for your daily flow. Fresh styles, smart tech, and timeless design.</p>
+      <button class="hero-btn"><i class="fas fa-bolt"></i> Explore collection</button>
+    </div>
+    <div class="hero-image">
+      <!-- working image (placeholder) – hero product -->
+      <img src="https://placecats.com/400/400?random=1" alt="Solvix hero product" onerror="this.onerror=null; this.src='https://picsum.photos/seed/solvix/400/400';">
+    </div>
+  </section>
+
+  <!-- feature strip -->
+  <div class="features">
+    <div class="feature-item"><i class="fas fa-truck"></i> Free shipping</div>
+    <div class="feature-item"><i class="fas fa-rotate-left"></i> 30-day returns</div>
+    <div class="feature-item"><i class="fas fa-shield-halved"></i> Secure payment</div>
+    <div class="feature-item"><i class="fas fa-headset"></i> 24/7 support</div>
+  </div>
+
+  <!-- product section -->
+  <div class="section-title">
+    <h2>⚡ Bestsellers</h2>
+    <a href="#">View all <i class="fas fa-arrow-right"></i></a>
+  </div>
+
+  <div class="product-grid">
+    <!-- product 1 -->
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://picsum.photos/seed/1/400/400" alt="Solvix wireless earbuds" loading="lazy" onerror="this.onerror=null; this.src='https://picsum.photos/seed/fallback1/400/400';">
+      </div>
+      <div class="product-info">
+        <div class="product-name">Solvix Buds Pro</div>
+        <div class="product-category">Audio</div>
+      </div>
+      <div class="product-bottom">
+        <span class="product-price">$79 <small>$99</small></span>
+        <button class="add-to-cart" aria-label="add to cart"><i class="fas fa-plus"></i></button>
+      </div>
+    </div>
+
+    <!-- product 2 -->
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://picsum.photos/seed/2/400/400" alt="Solvix smart watch" loading="lazy" onerror="this.onerror=null; this.src='https://picsum.photos/seed/fallback2/400/400';">
+      </div>
+      <div class="product-info">
+        <div class="product-name">Solvix Watch S</div>
+        <div class="product-category">Wearables</div>
+      </div>
+      <div class="product-bottom">
+        <span class="product-price">$149</span>
+        <button class="add-to-cart" aria-label="add to cart"><i class="fas fa-plus"></i></button>
+      </div>
+    </div>
+
+    <!-- product 3 -->
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://picsum.photos/seed/3/400/400" alt="Solvix backpack" loading="lazy" onerror="this.onerror=null; this.src='https://picsum.photos/seed/fallback3/400/400';">
+      </div>
+      <div class="product-info">
+        <div class="product-name">Solvix Urban Pack</div>
+        <div class="product-category">Accessories</div>
+      </div>
+      <div class="product-bottom">
+        <span class="product-price">$64 <small>$89</small></span>
+        <button class="add-to-cart" aria-label="add to cart"><i class="fas fa-plus"></i></button>
+      </div>
+    </div>
+
+    <!-- product 4 -->
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://picsum.photos/seed/4/400/400" alt="Solvix desk lamp" loading="lazy" onerror="this.onerror=null; this.src='https://picsum.photos/seed/fallback4/400/400';">
+      </div>
+      <div class="product-info">
+        <div class="product-name">Solvix Glow Lamp</div>
+        <div class="product-category">Home</div>
+      </div>
+      <div class="product-bottom">
+        <span class="product-price">$43</span>
+        <button class="add-to-cart" aria-label="add to cart"><i class="fas fa-plus"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- promo banner -->
+  <div class="promo-banner">
+    <div>
+      <h3>✨ New Solvix+ collection</h3>
+      <p>Discover sustainable designs &amp; next‑gen comfort.</p>
+    </div>
+    <button class="promo-btn">Shop now <i class="fas fa-arrow-right"></i></button>
+  </div>
+
+  <!-- more products (second row) -->
+  <div class="section-title">
+    <h2>🛋️ Just dropped</h2>
+    <a href="#">See more</a>
+  </div>
+
+  <div class="product-grid">
+    <!-- product 5 -->
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://picsum.photos/seed/5/400/400" alt="Solvix hoodie" loading="lazy" onerror="this.onerror=null; this.src='https://picsum.photos/seed/fallback5/400/400';">
+      </div>
+      <div class="product-info">
+        <div class="product-name">Solvix Cozy Hoodie</div>
+        <div class="product-category">Apparel</div>
+      </div>
+      <div class="product-bottom">
+        <span class="product-price">$58</span>
+        <button class="add-to-cart" aria-label="add to cart"><i class="fas fa-plus"></i></button>
+      </div>
+    </div>
+
+    <!-- product 6 -->
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://picsum.photos/seed/6/400/400" alt="Solvix power bank" loading="lazy" onerror="this.onerror=null; this.src='https://picsum.photos/seed/fallback6/400/400';">
+      </div>
+      <div class="product-info">
+        <div class="product-name">Solvix PowerCore</div>
+        <div class="product-category">Tech</div>
+      </div>
+      <div class="product-bottom">
+        <span class="product-price">$39 <small>$49</small></span>
+        <button class="add-to-cart" aria-label="add to cart"><i class="fas fa-plus"></i></button>
+      </div>
+    </div>
+
+    <!-- product 7 -->
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://picsum.photos/seed/7/400/400" alt="Solvix ceramic mug" loading="lazy" onerror="this.onerror=null; this.src='https://picsum.photos/seed/fallback7/400/400';">
+      </div>
+      <div class="product-info">
+        <div class="product-name">Solvix Ceramic Mug</div>
+        <div class="product-category">Kitchen</div>
+      </div>
+      <div class="product-bottom">
+        <span class="product-price">$18</span>
+        <button class="add-to-cart" aria-label="add to cart"><i class="fas fa-plus"></i></button>
+      </div>
+    </div>
+
+    <!-- product 8 -->
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://picsum.photos/seed/8/400/400" alt="Solvix sneakers" loading="lazy" onerror="this.onerror=null; this.src='https://picsum.photos/seed/fallback8/400/400';">
+      </div>
+      <div class="product-info">
+        <div class="product-name">Solvix Run Lite</div>
+        <div class="product-category">Footwear</div>
+      </div>
+      <div class="product-bottom">
+        <span class="product-price">$94</span>
+        <button class="add-to-cart" aria-label="add to cart"><i class="fas fa-plus"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="footer-col">
+      <h4 style="display:flex; gap: 6px;"><span style="background:#1e3a6f; color:white; padding:0 10px; border-radius:30px;">S</span> Solvix</h4>
+      <p>Smart essentials for modern living.</p>
+      <div class="footer-social">
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-x-twitter"></i>
+        <i class="fab fa-youtube"></i>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">New arrivals</a>
+      <a href="#">Bestsellers</a>
+      <a href="#">Gift cards</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help center</a>
+      <a href="#">Returns</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Solvix</a>
+      <a href="#">Careers</a>
+      <a href="#">Sustainability</a>
+    </div>
+  </footer>
+  <div class="copyright">
+    <i class="far fa-copyright"></i> 2026 Solvix — designed with purpose.
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solvix · About Us</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #f8fafc;
+      color: #0b1a2f;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header / navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid #e9edf2;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      background: #1e3a6f;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 600;
+      box-shadow: 0 4px 8px rgba(30, 58, 111, 0.2);
+    }
+
+    .brand-name {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #0b1a2f;
+    }
+    .brand-name span {
+      color: #1e3a6f;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-weight: 500;
+      color: #1e2c3f;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #1e3a6f;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-actions i {
+      font-size: 1.3rem;
+      color: #1e2c3f;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-actions i:hover {
+      color: #1e3a6f;
+    }
+    .cart-badge {
+      position: relative;
+    }
+    .cart-badge::after {
+      content: "3";
+      position: absolute;
+      top: -10px;
+      right: -12px;
+      background: #c73b3b;
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 30px;
+    }
+
+    /* ABOUT PAGE SPECIFIC */
+    .about-header {
+      margin: 48px 0 24px 0;
+    }
+    .about-header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .about-header h1 i {
+      color: #1e3a6f;
+      font-size: 2.2rem;
+    }
+    .about-header p {
+      color: #44576b;
+      font-size: 1.1rem;
+      margin-top: 8px;
+    }
+
+    .about-card {
+      background: white;
+      border-radius: 32px;
+      padding: 40px 48px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.02);
+      border: 1px solid #eef2f7;
+      margin-bottom: 50px;
+    }
+
+    .about-card h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin: 32px 0 12px 0;
+      color: #0b1a2f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .about-card h2:first-of-type {
+      margin-top: 0;
+    }
+    .about-card h2 i {
+      color: #1e3a6f;
+      font-size: 1.4rem;
+      width: 32px;
+    }
+    .about-card p {
+      color: #1e2c3f;
+      line-height: 1.7;
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+    .about-card ul {
+      list-style: none;
+      padding-left: 12px;
+      margin: 12px 0 18px 0;
+    }
+    .about-card ul li {
+      padding: 6px 0 6px 28px;
+      position: relative;
+      color: #1e2c3f;
+      line-height: 1.6;
+    }
+    .about-card ul li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #1e3a6f;
+      font-weight: 700;
+    }
+
+    .about-card .highlight-box {
+      background: #f2f6fe;
+      padding: 18px 24px;
+      border-radius: 20px;
+      margin: 24px 0 16px 0;
+      border-left: 4px solid #1e3a6f;
+    }
+    .about-card .highlight-box p {
+      margin-bottom: 0;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 30px;
+      margin: 20px 0 10px;
+    }
+    .team-member {
+      text-align: center;
+      background: #f8fafc;
+      padding: 20px 12px;
+      border-radius: 28px;
+      transition: 0.2s;
+      border: 1px solid #eef2f7;
+    }
+    .team-member:hover {
+      background: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+    }
+    .team-member img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #d9e2ef;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+    .team-member h4 {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    .team-member p {
+      color: #5b6f84;
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .about-footer-note {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid #e9edf2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .about-footer-note p {
+      margin-bottom: 0;
+      font-size: 0.95rem;
+      color: #5b6f84;
+    }
+    .about-footer-note i {
+      color: #1e3a6f;
+      margin-right: 6px;
+    }
+
+    /* footer */
+    .footer {
+      margin: 60px 0 30px 0;
+      padding-top: 30px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      color: #1e2c3f;
+    }
+    .footer-col h4 {
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .footer-col p, .footer-col a {
+      color: #44576b;
+      text-decoration: none;
+      display: block;
+      margin: 6px 0;
+      font-size: 0.95rem;
+    }
+    .footer-col a:hover {
+      color: #1e3a6f;
+    }
+    .footer-social i {
+      font-size: 1.4rem;
+      margin-right: 12px;
+      color: #1e2c3f;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .footer-social i:hover {
+      color: #1e3a6f;
+    }
+    .copyright {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #6f7f93;
+      padding: 20px 0 10px;
+      border-top: 1px solid #e9edf2;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .nav-actions {
+        justify-content: center;
+      }
+      .about-card {
+        padding: 28px 20px;
+      }
+      .about-header h1 {
+        font-size: 2.2rem;
+        flex-wrap: wrap;
+      }
+      .about-card h2 {
+        font-size: 1.3rem;
+      }
+      .about-footer-note {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .team-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- header -->
+  <header class="navbar">
+    <div class="logo-area">
+      <div class="logo-icon">S</div>
+      <div class="brand-name"><span>Solv</span>ix</div>
+    </div>
+    <div class="nav-links">
+    <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="about.html">About Us</a>
+    </div>
+    <div class="nav-actions">
+      <i class="fas fa-search"></i>
+      <i class="far fa-heart"></i>
+      <span class="cart-badge"><i class="fas fa-shopping-bag"></i></span>
+    </div>
+  </header>
+
+  <!-- ABOUT PAGE CONTENT -->
+  <div class="about-header">
+    <h1><i class="fas fa-people-group"></i> About Solvix</h1>
+    <p><i class="far fa-compass" style="margin-right: 8px;"></i> Design · Purpose · Everyday essentials</p>
+  </div>
+
+  <div class="about-card">
+    <h2><i class="fas fa-bullseye"></i> Our Mission</h2>
+    <p>At Solvix, we believe that everyday objects should be thoughtfully designed, built to last, and accessible to everyone. Our mission is to curate and create products that make daily life simpler, more comfortable, and more enjoyable — without compromising on quality or style.</p>
+
+    <div class="highlight-box">
+      <p><i class="fas fa-heart" style="color: #1e3a6f; margin-right: 10px;"></i> <strong>Why Solvix?</strong> We’re not just another online store. We’re a team of designers, engineers, and dreamers who obsess over the details — from the materials we choose to the way your package arrives.</p>
+    </div>
+
+    <h2><i class="fas fa-timeline"></i> Our Story</h2>
+    <p>Solvix was born in 2020 from a simple idea: <strong>smart essentials for modern living</strong>. Frustrated by the disposable, low-quality products flooding the market, we set out to build a brand that people could trust. Starting with a small collection of audio gear and backpacks, we’ve grown into a full lifestyle destination — but our core values remain the same.</p>
+    <ul>
+      <li><strong>2020</strong> – Launched with 5 products, sold out in 72 hours.</li>
+      <li><strong>2022</strong> – Expanded to apparel, home goods, and tech accessories.</li>
+      <li><strong>2024</strong> – Opened our first physical pop-up in San Francisco.</li>
+      <li><strong>2026</strong> – Now serving customers in 30+ countries.</li>
+    </ul>
+
+    <h2><i class="fas fa-star"></i> What We Stand For</h2>
+    <p>We’re committed to three pillars:</p>
+    <ul>
+      <li><strong>Quality:</strong> Every product is tested and vetted for durability and performance.</li>
+      <li><strong>Sustainability:</strong> We use recycled materials where possible and work with ethical manufacturers.</li>
+      <li><strong>Community:</strong> We listen to our customers and co-create products that matter.</li>
+    </ul>
+
+    <h2><i class="fas fa-user-astronaut"></i> Meet the Team</h2>
+    <p>We’re a small, passionate team based in San Francisco, with remote collaborators around the world. Here are a few of the faces behind Solvix:</p>
+
+    <div class="team-grid">
+      <div class="team-member">
+        <img src="https://picsum.photos/seed/team1/200/200" alt="Alex Rivera" loading="lazy" onerror="this.onerror=null; this.src='https://placecats.com/200/200?random=10';" />
+        <h4>Alex Rivera</h4>
+        <p>Founder &amp; CEO</p>
+      </div>
+      <div class="team-member">
+        <img src="https://picsum.photos/seed/team2/200/200" alt="Jamie Chen" loading="lazy" onerror="this.onerror=null; this.src='https://placecats.com/200/200?random=11';" />
+        <h4>Jamie Chen</h4>
+        <p>Head of Design</p>
+      </div>
+      <div class="team-member">
+        <img src="https://picsum.photos/seed/team3/200/200" alt="Taylor Morgan" loading="lazy" onerror="this.onerror=null; this.src='https://placecats.com/200/200?random=12';" />
+        <h4>Taylor Morgan</h4>
+        <p>Operations Lead</p>
+      </div>
+      <div class="team-member">
+        <img src="https://picsum.photos/seed/team4/200/200" alt="Sam Ortiz" loading="lazy" onerror="this.onerror=null; this.src='https://placecats.com/200/200?random=13';" />
+        <h4>Sam Ortiz</h4>
+        <p>Customer Experience</p>
+      </div>
+    </div>
+
+    <h2><i class="fas fa-handshake"></i> Join Our Journey</h2>
+    <p>We’re always looking for collaborators, partners, and curious minds. Whether you’re interested in stocking Solvix products, joining our team, or just want to say hello — we’d love to hear from you.</p>
+    <p><i class="fas fa-envelope" style="color:#1e3a6f;"></i> <strong>hello@solvix.com</strong> &nbsp;·&nbsp; <i class="fas fa-map-pin" style="color:#1e3a6f;"></i> San Francisco, CA</p>
+
+    <div class="about-footer-note">
+      <p><i class="far fa-smile"></i> Designed with care, made for life.</p>
+      <p><i class="fas fa-check-circle" style="color: #1e3a6f;"></i> Solvix — better everyday.</p>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="footer-col">
+      <h4 style="display:flex; gap: 6px;"><span style="background:#1e3a6f; color:white; padding:0 10px; border-radius:30px;">S</span> Solvix</h4>
+      <p>Smart essentials for modern living.</p>
+      <div class="footer-social">
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-x-twitter"></i>
+        <i class="fab fa-youtube"></i>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">New arrivals</a>
+      <a href="#">Bestsellers</a>
+      <a href="#">Gift cards</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help center</a>
+      <a href="#">Returns</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Solvix</a>
+      <a href="#">Careers</a>
+      <a href="#">Sustainability</a>
+    </div>
+  </footer>
+  <div class="copyright">
+    <i class="far fa-copyright"></i> 2026 Solvix — designed with purpose.
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solvix · Privacy Policy</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #f8fafc;
+      color: #0b1a2f;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header / navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid #e9edf2;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      background: #1e3a6f;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 600;
+      box-shadow: 0 4px 8px rgba(30, 58, 111, 0.2);
+    }
+
+    .brand-name {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #0b1a2f;
+    }
+    .brand-name span {
+      color: #1e3a6f;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-weight: 500;
+      color: #1e2c3f;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #1e3a6f;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-actions i {
+      font-size: 1.3rem;
+      color: #1e2c3f;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-actions i:hover {
+      color: #1e3a6f;
+    }
+    .cart-badge {
+      position: relative;
+    }
+    .cart-badge::after {
+      content: "3";
+      position: absolute;
+      top: -10px;
+      right: -12px;
+      background: #c73b3b;
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 30px;
+    }
+
+    /* PRIVACY PAGE SPECIFIC */
+    .privacy-header {
+      margin: 48px 0 24px 0;
+    }
+    .privacy-header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .privacy-header h1 i {
+      color: #1e3a6f;
+      font-size: 2.2rem;
+    }
+    .privacy-header p {
+      color: #44576b;
+      font-size: 1.1rem;
+      margin-top: 8px;
+    }
+
+    .privacy-card {
+      background: white;
+      border-radius: 32px;
+      padding: 40px 48px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.02);
+      border: 1px solid #eef2f7;
+      margin-bottom: 50px;
+    }
+
+    .privacy-card h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin: 32px 0 12px 0;
+      color: #0b1a2f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .privacy-card h2:first-of-type {
+      margin-top: 0;
+    }
+    .privacy-card h2 i {
+      color: #1e3a6f;
+      font-size: 1.4rem;
+      width: 32px;
+    }
+    .privacy-card p {
+      color: #1e2c3f;
+      line-height: 1.7;
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+    .privacy-card ul {
+      list-style: none;
+      padding-left: 12px;
+      margin: 12px 0 18px 0;
+    }
+    .privacy-card ul li {
+      padding: 6px 0 6px 28px;
+      position: relative;
+      color: #1e2c3f;
+      line-height: 1.6;
+    }
+    .privacy-card ul li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #1e3a6f;
+      font-weight: 700;
+    }
+
+    .privacy-card .highlight-box {
+      background: #f2f6fe;
+      padding: 18px 24px;
+      border-radius: 20px;
+      margin: 24px 0 16px 0;
+      border-left: 4px solid #1e3a6f;
+    }
+    .privacy-card .highlight-box p {
+      margin-bottom: 0;
+    }
+
+    .privacy-footer-note {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid #e9edf2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .privacy-footer-note p {
+      margin-bottom: 0;
+      font-size: 0.95rem;
+      color: #5b6f84;
+    }
+    .privacy-footer-note i {
+      color: #1e3a6f;
+      margin-right: 6px;
+    }
+
+    /* footer */
+    .footer {
+      margin: 60px 0 30px 0;
+      padding-top: 30px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      color: #1e2c3f;
+    }
+    .footer-col h4 {
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .footer-col p, .footer-col a {
+      color: #44576b;
+      text-decoration: none;
+      display: block;
+      margin: 6px 0;
+      font-size: 0.95rem;
+    }
+    .footer-col a:hover {
+      color: #1e3a6f;
+    }
+    .footer-social i {
+      font-size: 1.4rem;
+      margin-right: 12px;
+      color: #1e2c3f;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .footer-social i:hover {
+      color: #1e3a6f;
+    }
+    .copyright {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #6f7f93;
+      padding: 20px 0 10px;
+      border-top: 1px solid #e9edf2;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .nav-actions {
+        justify-content: center;
+      }
+      .privacy-card {
+        padding: 28px 20px;
+      }
+      .privacy-header h1 {
+        font-size: 2.2rem;
+        flex-wrap: wrap;
+      }
+      .privacy-card h2 {
+        font-size: 1.3rem;
+      }
+      .privacy-footer-note {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- header -->
+  <header class="navbar">
+    <div class="logo-area">
+      <div class="logo-icon">S</div>
+      <div class="brand-name"><span>Solv</span>ix</div>
+    </div>
+    <div class="nav-links">
+     <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="about.html">About Us</a>
+    </div>
+    <div class="nav-actions">
+      <i class="fas fa-search"></i>
+      <i class="far fa-heart"></i>
+      <span class="cart-badge"><i class="fas fa-shopping-bag"></i></span>
+    </div>
+  </header>
+
+  <!-- PRIVACY PAGE CONTENT -->
+  <div class="privacy-header">
+    <h1><i class="fas fa-user-shield"></i> Privacy Policy</h1>
+    <p><i class="far fa-calendar-alt" style="margin-right: 8px;"></i> Effective: June 18, 2026 · Solvix ecom</p>
+  </div>
+
+  <div class="privacy-card">
+    <h2><i class="fas fa-lock"></i> 1. Information We Collect</h2>
+    <p>Solvix collects information to provide better services to our customers. We may collect the following types of information:</p>
+    <ul>
+      <li><strong>Personal info:</strong> name, email address, shipping/billing address, phone number.</li>
+      <li><strong>Payment data:</strong> payment method details (processed securely by our partners).</li>
+      <li><strong>Usage data:</strong> browsing behavior, pages visited, products viewed, and referral source.</li>
+      <li><strong>Device info:</strong> IP address, browser type, operating system, and device identifiers.</li>
+    </ul>
+
+    <h2><i class="fas fa-database"></i> 2. How We Use Your Data</h2>
+    <p>We use your information to:</p>
+    <ul>
+      <li>Process and fulfill your orders, including shipping and customer support.</li>
+      <li>Improve our website, products, and overall shopping experience.</li>
+      <li>Send you order updates, promotional offers, and newsletters (you may opt out anytime).</li>
+      <li>Prevent fraud and ensure the security of our platform.</li>
+    </ul>
+
+    <div class="highlight-box">
+      <p><i class="fas fa-envelope" style="color: #1e3a6f; margin-right: 10px;"></i> <strong>Your choice:</strong> You can unsubscribe from marketing emails at any time using the link in our emails or by contacting support@solvix.com.</p>
+    </div>
+
+    <h2><i class="fas fa-share-nodes"></i> 3. Sharing & Third Parties</h2>
+    <p>We do not sell your personal data. We may share information with:</p>
+    <ul>
+      <li><strong>Service providers:</strong> payment processors, shipping carriers, and analytics partners.</li>
+      <li><strong>Legal requirements:</strong> if required by law or to protect our rights.</li>
+      <li><strong>Business transfers:</strong> in the event of a merger or acquisition, your data may be transferred.</li>
+    </ul>
+
+    <h2><i class="fas fa-cookie-bite"></i> 4. Cookies & Tracking</h2>
+    <p>We use cookies to enhance your browsing experience, analyze site traffic, and personalize content. You can manage cookie preferences in your browser settings. Essential cookies are necessary for the site to function properly.</p>
+
+    <h2><i class="fas fa-user-gear"></i> 5. Your Rights</h2>
+    <p>Depending on your location, you may have the right to:</p>
+    <ul>
+      <li>Access, correct, or delete your personal data.</li>
+      <li>Withdraw consent at any time (where we rely on consent).</li>
+      <li>Request a copy of the data we hold about you.</li>
+    </ul>
+    <p>To exercise these rights, email us at <strong>privacy@solvix.com</strong>.</p>
+
+    <h2><i class="fas fa-clock"></i> 6. Data Retention</h2>
+    <p>We retain your personal data only as long as necessary to fulfill the purposes outlined in this policy, or as required by law. After that, data is securely deleted or anonymized.</p>
+
+    <h2><i class="fas fa-shield-halved"></i> 7. Security</h2>
+    <p>We implement industry-standard security measures — including encryption and access controls — to protect your data. However, no method of transmission over the internet is 100% secure.</p>
+
+    <h2><i class="fas fa-pen"></i> 8. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. The latest version will always be posted on this page with the effective date. We encourage you to review it periodically.</p>
+
+    <h2><i class="fas fa-comment"></i> 9. Contact Us</h2>
+    <p>If you have questions or concerns about this policy or your data, please reach out to our Privacy Team:</p>
+    <ul>
+      <li><i class="fas fa-envelope" style="width: 20px;"></i> <strong>privacy@solvix.com</strong></li>
+      <li><i class="fas fa-phone" style="width: 20px;"></i> +1 (800) 555‑SOLV</li>
+    </ul>
+
+    <div class="privacy-footer-note">
+      <p><i class="far fa-clock"></i> Last reviewed: June 18, 2026</p>
+      <p><i class="fas fa-check-circle" style="color: #1e3a6f;"></i> Your privacy matters at Solvix.</p>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="footer-col">
+      <h4 style="display:flex; gap: 6px;"><span style="background:#1e3a6f; color:white; padding:0 10px; border-radius:30px;">S</span> Solvix</h4>
+      <p>Smart essentials for modern living.</p>
+      <div class="footer-social">
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-x-twitter"></i>
+        <i class="fab fa-youtube"></i>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">New arrivals</a>
+      <a href="#">Bestsellers</a>
+      <a href="#">Gift cards</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help center</a>
+      <a href="#">Returns</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Solvix</a>
+      <a href="#">Careers</a>
+      <a href="#">Sustainability</a>
+    </div>
+  </footer>
+  <div class="copyright">
+    <i class="far fa-copyright"></i> 2026 Solvix — designed with purpose.
+  </div>
+</div>
+</body>
+</html>

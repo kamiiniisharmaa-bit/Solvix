@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solvix · Terms of Service</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #f8fafc;
+      color: #0b1a2f;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header / navbar (same as homepage) */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid #e9edf2;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      background: #1e3a6f;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 600;
+      box-shadow: 0 4px 8px rgba(30, 58, 111, 0.2);
+    }
+
+    .brand-name {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #0b1a2f;
+    }
+    .brand-name span {
+      color: #1e3a6f;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-weight: 500;
+      color: #1e2c3f;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #1e3a6f;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-actions i {
+      font-size: 1.3rem;
+      color: #1e2c3f;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-actions i:hover {
+      color: #1e3a6f;
+    }
+    .cart-badge {
+      position: relative;
+    }
+    .cart-badge::after {
+      content: "3";
+      position: absolute;
+      top: -10px;
+      right: -12px;
+      background: #c73b3b;
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 30px;
+    }
+
+    /* TERMS PAGE SPECIFIC */
+    .terms-header {
+      margin: 48px 0 24px 0;
+    }
+    .terms-header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .terms-header h1 i {
+      color: #1e3a6f;
+      font-size: 2.2rem;
+    }
+    .terms-header p {
+      color: #44576b;
+      font-size: 1.1rem;
+      margin-top: 8px;
+    }
+
+    .terms-card {
+      background: white;
+      border-radius: 32px;
+      padding: 40px 48px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.02);
+      border: 1px solid #eef2f7;
+      margin-bottom: 50px;
+    }
+
+    .terms-card h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin: 32px 0 12px 0;
+      color: #0b1a2f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .terms-card h2:first-of-type {
+      margin-top: 0;
+    }
+    .terms-card h2 i {
+      color: #1e3a6f;
+      font-size: 1.4rem;
+      width: 32px;
+    }
+    .terms-card p {
+      color: #1e2c3f;
+      line-height: 1.7;
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+    .terms-card ul {
+      list-style: none;
+      padding-left: 12px;
+      margin: 12px 0 18px 0;
+    }
+    .terms-card ul li {
+      padding: 6px 0 6px 28px;
+      position: relative;
+      color: #1e2c3f;
+      line-height: 1.6;
+    }
+    .terms-card ul li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #1e3a6f;
+      font-weight: 700;
+    }
+
+    .terms-card .highlight-box {
+      background: #f2f6fe;
+      padding: 18px 24px;
+      border-radius: 20px;
+      margin: 24px 0 16px 0;
+      border-left: 4px solid #1e3a6f;
+    }
+    .terms-card .highlight-box p {
+      margin-bottom: 0;
+    }
+
+    .terms-footer-note {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid #e9edf2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .terms-footer-note p {
+      margin-bottom: 0;
+      font-size: 0.95rem;
+      color: #5b6f84;
+    }
+    .terms-footer-note i {
+      color: #1e3a6f;
+      margin-right: 6px;
+    }
+
+    /* footer (same as homepage) */
+    .footer {
+      margin: 60px 0 30px 0;
+      padding-top: 30px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      color: #1e2c3f;
+    }
+    .footer-col h4 {
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .footer-col p, .footer-col a {
+      color: #44576b;
+      text-decoration: none;
+      display: block;
+      margin: 6px 0;
+      font-size: 0.95rem;
+    }
+    .footer-col a:hover {
+      color: #1e3a6f;
+    }
+    .footer-social i {
+      font-size: 1.4rem;
+      margin-right: 12px;
+      color: #1e2c3f;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .footer-social i:hover {
+      color: #1e3a6f;
+    }
+    .copyright {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #6f7f93;
+      padding: 20px 0 10px;
+      border-top: 1px solid #e9edf2;
+      margin-top: 20px;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .nav-actions {
+        justify-content: center;
+      }
+      .terms-card {
+        padding: 28px 20px;
+      }
+      .terms-header h1 {
+        font-size: 2.2rem;
+        flex-wrap: wrap;
+      }
+      .terms-card h2 {
+        font-size: 1.3rem;
+      }
+      .terms-footer-note {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- header (exactly as homepage) -->
+  <header class="navbar">
+    <div class="logo-area">
+      <div class="logo-icon">S</div>
+      <div class="brand-name"><span>Solv</span>ix</div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="about.html">About Us</a>
+    </div>
+    <div class="nav-actions">
+      <i class="fas fa-search"></i>
+      <i class="far fa-heart"></i>
+      <span class="cart-badge"><i class="fas fa-shopping-bag"></i></span>
+    </div>
+  </header>
+
+  <!-- TERMS PAGE CONTENT -->
+  <div class="terms-header">
+    <h1><i class="fas fa-file-contract"></i> Terms of Service</h1>
+    <p><i class="far fa-calendar-alt" style="margin-right: 8px;"></i> Effective: June 18, 2026 · Solvix ecom</p>
+  </div>
+
+  <div class="terms-card">
+    <h2><i class="fas fa-handshake"></i> 1. Acceptance of Terms</h2>
+    <p>Welcome to Solvix. By using our website, you agree to comply with and be bound by the following terms. If you do not agree, please do not use our services. We reserve the right to update these terms at any time.</p>
+
+    <h2><i class="fas fa-cart-shopping"></i> 2. General Conditions</h2>
+    <p>We provide a curated selection of products – from audio gear to apparel. All descriptions, images, and prices are subject to change. We strive for accuracy but do not warrant that product descriptions or other content are error‑free.</p>
+    <ul>
+      <li>All orders are subject to availability and confirmation.</li>
+      <li>We reserve the right to refuse service to anyone for any reason.</li>
+      <li>You agree not to reproduce, duplicate, or exploit any part of the Service without express written permission.</li>
+    </ul>
+
+    <h2><i class="fas fa-credit-card"></i> 3. Pricing & Payment</h2>
+    <p>Prices are listed in USD and do not include applicable taxes or shipping, which will be added at checkout. We accept major credit cards and digital wallets. Solvix uses secure payment gateways; we do not store your full payment details.</p>
+    <div class="highlight-box">
+      <p><i class="fas fa-shield-halved" style="color: #1e3a6f; margin-right: 10px;"></i> <strong>Secure checkout:</strong> All transactions are encrypted. Your financial data is processed by our trusted partners.</p>
+    </div>
+
+    <h2><i class="fas fa-truck"></i> 4. Shipping & Returns</h2>
+    <p>We offer free standard shipping on orders over $50. Estimated delivery times are provided at checkout. You may return eligible products within 30 days of receipt for a full refund, provided they are unused and in original packaging.</p>
+    <ul>
+      <li>Return shipping costs are covered by Solvix for defective items.</li>
+      <li>For non‑defective returns, a restocking fee may apply.</li>
+      <li>Please refer to our full <a href="#" style="color: #1e3a6f; text-decoration: underline;">Return Policy</a> for details.</li>
+    </ul>
+
+    <h2><i class="fas fa-user-lock"></i> 5. Privacy & Data</h2>
+    <p>Your privacy matters to us. We collect only the information needed to process orders and improve your experience. We do not sell your data to third parties. For more, see our <a href="#" style="color: #1e3a6f; text-decoration: underline;">Privacy Policy</a>.</p>
+
+    <h2><i class="fas fa-gavel"></i> 6. Limitation of Liability</h2>
+    <p>Solvix and its affiliates shall not be liable for any indirect, incidental, or consequential damages arising from the use of our products or services. Our total liability is limited to the amount you paid for the product in question.</p>
+
+    <h2><i class="fas fa-scale-balanced"></i> 7. Governing Law</h2>
+    <p>These Terms are governed by the laws of the State of California, without regard to its conflict of law principles. Any disputes shall be resolved in the courts of San Francisco, CA.</p>
+
+    <h2><i class="fas fa-envelope"></i> 8. Contact</h2>
+    <p>If you have any questions about these Terms, please reach out to us at <strong>support@solvix.com</strong> or via our <a href="#" style="color: #1e3a6f; text-decoration: underline;">contact form</a>.</p>
+
+    <div class="terms-footer-note">
+      <p><i class="far fa-clock"></i> Last updated: June 18, 2026</p>
+      <p><i class="fas fa-check-circle" style="color: #1e3a6f;"></i> By using Solvix, you accept these terms.</p>
+    </div>
+  </div>
+
+  <!-- footer (same as homepage) -->
+  <footer class="footer">
+    <div class="footer-col">
+      <h4 style="display:flex; gap: 6px;"><span style="background:#1e3a6f; color:white; padding:0 10px; border-radius:30px;">S</span> Solvix</h4>
+      <p>Smart essentials for modern living.</p>
+      <div class="footer-social">
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-x-twitter"></i>
+        <i class="fab fa-youtube"></i>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">New arrivals</a>
+      <a href="#">Bestsellers</a>
+      <a href="#">Gift cards</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help center</a>
+      <a href="#">Returns</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Solvix</a>
+      <a href="#">Careers</a>
+      <a href="#">Sustainability</a>
+    </div>
+  </footer>
+  <div class="copyright">
+    <i class="far fa-copyright"></i> 2026 Solvix — designed with purpose.
+  </div>
+</div>
+</body>
+</html>
